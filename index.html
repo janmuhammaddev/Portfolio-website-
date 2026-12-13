@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landing Page</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 75px;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 50px;
+        background-color: #0f172a;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo {
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .logo:hover {
+        color: #38bdf8;
+      }
+
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 50px;
+      }
+
+      .nav-links li {
+        padding: 0 15px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #e2e8f0;
+        font-size: 18px;
+        transition: 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #38bdf8;
+      }
+
+      .btn {
+        padding: 8px 18px;
+        border: none;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+        background-color: #38bdf8;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background-color: blue;
+      }
+
+      /* Hero Section */
+      .hero {
+        display: flex;
+        width: 100%;
+        background-color: #f8f9fa;
+        height: 100vh;
+        scroll-margin-top: 75px;
+      }
+
+      body,
+      HTML {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+
+      .box1 {
+        width: 300px;
+        padding: 20px;
+        flex: 1;
+        height: 100%;
+        overflow: auto;
+        margin-right: 5px;
+        margin-top: -15px;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .box1 h1 {
+        font-size: 40px;
+        margin-bottom: 10px;
+      }
+
+      .box1 h1 span {
+        color: #00abd5;
+      }
+
+      .box1 h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: #555;
+      }
+
+      .box1 p {
+        font-size: 16px;
+        margin-bottom: 25px;
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .hero-buttons a {
+        text-decoration: none;
+        padding: 10px 20px;
+        margin-right: 15px;
+        border-radius: 5px;
+        font-weight: 500;
+      }
+
+      .primary-btn {
+        background-color: #00adb5;
+        color: white;
+      }
+
+      .primary-btn:hover {
+        background-color: #019aa0;
+      }
+
+      .secondary-btn {
+        border: 2px solid #00adb5;
+        background-color: blue;
+        color: aliceblue;
+      }
+
+      .secondary-btn:hover {
+        background-color: black;
+        color: white;
+      }
+
+      .box2 {
+        flex: 1;
+        height: 100%;
+      }
+
+      .box2-img {
+        width: 100%;
+        height: 100%;
+        /* b
+      ackground-image: url(images/WhatsApp\ Image\ 2026-02-26\ at\ 7.55.09\ AM.jpeg); */
+        /* background-size: cover; */
+
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Skill Section */
+      .skill {
+        padding: 60px 50px;
+        background-color: white;
+        text-align: center;
+        scroll-margin-top: 75px;
+      }
+
+      .skill-title {
+        font-size: 32px;
+        margin-bottom: 5opx;
+      }
+
+      .skill-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .skill-card {
+        background-color: #f8f9fa;
+        padding: 30px;
+        width: 300px;
+        border-radius: 10px;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .skill-card h3 {
+        margin-bottom: 15px;
+        color: #00adb5;
+      }
+
+      .skill-card p {
+        color: #555;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      /* project section */
+      .projects {
+        padding: 60px 40px;
+        background: #f8f9fa;
+        text-align: center;
+        scroll-margin-top: 75px;
+      }
+
+      .project-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .project-card {
+        background: white;
+        width: 300px;
+        border-radius: 10px;
+        padding-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+      }
+
+      .project-card img {
+        width: 100%;
+        border-radius: 10px 10px 0 0;
+        height: 350px;
+        object-fit: cover;
+      }
+
+      .project-card h3 {
+        margin: 15px 0;
+      }
+
+      .project-card p {
+        padding: 0 15px;
+        color: #555;
+      }
+
+      .project-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 18px;
+        background: #00abd5;
+        color: white;
+        text-decoration: none;
+        border: 5px;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .project-btn:hover {
+        background: blueviolet;
+      }
+
+      .project-title {
+        padding-bottom: 30px;
+      }
+
+      /* contact me */
+      .contact {
+        padding: 60px 40px;
+        background: #f8f9fa;
+        text-align: center;
+        scroll-margin-top: 75px;
+      }
+
+      .title-contact {
+        padding-bottom: 30px;
+      }
+
+      .contact-form {
+        max-width: 500px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .contact-form input,
+      .contact-form textarea {
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+      }
+
+      .contact-form button {
+        padding: 12px;
+        background: #00adb5;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .contact-form button:hover {
+        background: #38bdf8;
+      }
+
+      .footer {
+        background-color: #0f172a;
+        color: white;
+        text-align: center;
+        padding: 40px 20px;
+      }
+
+      .footer h3 {
+        margin-bottom: 10px;
+      }
+
+      .footer p {
+        color: #ccc;
+      }
+
+      .footer-icons {
+        margin: 20px 0;
+      }
+
+      .footer-icons a {
+        margin: 0 10px;
+        font-size: 20px;
+        color: #00adb5;
+        transition: 0.3s;
+      }
+
+      .footer-icons a:hover {
+        color: white;
+      }
+
+      .copyright {
+        font-size: 14px;
+        margin-top: 20px;
+        color: #aaa;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">JM Dev</div>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="btn">Get Started</a>
+    </nav>
+
+    <section class="hero" id="home">
+      <div class="box1">
+        <h1>I'm <span>Jan Muhammad</span></h1>
+        <h2>Web Developer</h2>
+        <p>
+          I build responsive and modren website<br />
+          using HTML, CSS, and javaScript.<br />
+          Currently seeking an internship <br />
+          to grow my skills and contribute to real projects.<br />
+          I am a fourth-semester BSCS student with a strong interest<br />
+          in Web development. My goal is to gain practical experience<br />
+          through a summer<br />
+          internship where I can apply my knowledge, learn from<br />
+          real-world projects, and grow as a web developer.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#" class="primary-btn">Hire Me</a>
+          <a href="#services" class="secondary-btn">View Projects</a>
+        </div>
+      </div>
+
+      <div class="box2">
+        <img
+          src="images/WhatsApp Image 2026-02-26 at 7.54.59 AM.jpeg"
+          alt="Developer Image"
+          class="box2-img"
+        />
+      </div>
+    </section>
+
+    <section class="skill" id="about">
+      <h2 class="skill-title">My Skills</h2>
+
+      <div class="skill-container">
+        <div class="skill-card">
+          <h3>HTML5</h3>
+          <p>
+            I Create well-structured and semantic web pages using modern HTML
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <h3>CSS3</h3>
+          <p>
+            I designed responsive layouts using flexbox and modern styling
+            techniques
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <h3>javaScript</h3>
+          <p>
+            I build interactive and dynamic feature using core javaScript
+            concepts
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="services">
+      <h1 class="project-title">My Projects</h1>
+
+      <div class="project-container">
+        <div class="project-card">
+          <img src="images/01.avif" alt="Project Image" />
+          <h3>Landind Page</h3>
+          <p>A Modern responsive landing page built with HTML and CSS</p>
+          <a href="#" class="project-btn">View project</a>
+        </div>
+
+        <div class="project-card">
+          <img src="images/02.avif" alt="project Image" />
+          <h3>Portfolio website</h3>
+          <p>Personal Portfolio website to showcase my skills and projects</p>
+          <a href="#" class="project-btn">View Project</a>
+        </div>
+
+        <div class="project-card">
+          <img src="images/03.avif" alt="Project Image" />
+          <h3>javaScript APP</h3>
+          <p>Interactive web app built using javaScript functionaly</p>
+          <a href="#" class="project-btn">View Project</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h1 class="title-contact">Contact Me</h1>
+
+      <div class="contact-container">
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea placeholder="Your Message"></textarea>
+          <button type="submit">send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <h3>Jan Muhammad</h3>
+        <p>Frontend Developer</p>
+
+        <div class="footer-icons">
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+        </div>
+
+        <p class="copyright">&copy; 2026 Jan Muhammad. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
